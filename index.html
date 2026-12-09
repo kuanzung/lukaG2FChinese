@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#f6f1ec">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="生字筆順">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>康軒二上 生字筆順</title>
 <meta name="claude:search" content="二年級上學期國語生字的筆順練習頁，依課別列出詞語與單字，田字格中一筆一筆播放筆順動畫並可唸出筆畫名稱。另有寫字測驗模式，用手指在格子裡照筆順寫，寫對會顯示過關並自動換下一個。類似筆順學習網或寫字練習本。">
 <style>
@@ -34,12 +40,12 @@ header h1{font-size:18px;margin:0;flex:1;letter-spacing:.5px}
 .boxes{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .box{position:relative;background:#fffdfb;border-radius:4px;touch-action:none}
 .box.active{box-shadow:0 0 0 3px rgba(214,60,47,.25)}
-.box > svg{position:absolute;inset:0;width:100%;height:100%}
-.box .hw{position:absolute;inset:0}
+.box > svg{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%}
+.box .hw{position:absolute;top:0;right:0;bottom:0;left:0}
 .box .hw svg{width:100%;height:100%}
 .box.doneq{box-shadow:0 0 0 3px rgba(46,139,87,.35)}
 .hintline{font-size:13px;color:var(--sub);text-align:center;margin-top:8px;min-height:18px}
-.pass{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;background:rgba(255,250,246,.86);border-radius:18px;z-index:5}
+.pass{position:absolute;top:0;right:0;bottom:0;left:0;display:none;align-items:center;justify-content:center;flex-direction:column;background:rgba(255,250,246,.86);border-radius:18px;z-index:5}
 .pass.show{display:flex;animation:pop .35s ease}
 .pass .big{font-size:44px;font-weight:800;color:var(--ok)}
 .pass .stars{font-size:34px;letter-spacing:4px;margin:6px 0}
@@ -56,7 +62,7 @@ header h1{font-size:18px;margin:0;flex:1;letter-spacing:.5px}
 .controls button small{font-size:11px;color:var(--sub);margin-top:2px}
 .controls button.main{background:var(--red);border-color:var(--red);color:#fff}
 .controls button.main small{color:#ffe}
-.sheet{position:fixed;inset:0;background:rgba(0,0,0,.32);display:none;z-index:20}
+.sheet{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,.32);display:none;z-index:20}
 .sheet.show{display:block}
 .panel{position:absolute;left:0;right:0;bottom:0;max-height:86vh;overflow:auto;background:var(--card);border-radius:20px 20px 0 0;padding:14px 16px calc(18px + env(safe-area-inset-bottom))}
 .panel h2{font-size:17px;margin:2px 0 10px;display:flex;justify-content:space-between;align-items:center}
@@ -484,6 +490,11 @@ let lastW = innerWidth;
 addEventListener('resize', () => { if (Math.abs(innerWidth - lastW) > 40) { lastW = innerWidth; loadItem(false); } });
 
 refresh();
+
+/* 離線：在自己的網站（GitHub Pages）上註冊 service worker，第一次開啟後就能離線使用 */
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && !/claude\.ai|claudeusercontent/.test(location.hostname)) {
+  try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
+}
 </script>
 </body>
 </html>
